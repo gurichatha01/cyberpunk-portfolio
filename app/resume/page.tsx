@@ -7,6 +7,7 @@ import {
   RESUME_SKILLS,
   RESUME_EDU,
   RESUME_CERT,
+  RESUME_PROJECT_BULLETS,
 } from '@/content/resume';
 import { TAPES } from '@/content/projects';
 import { CHANNELS, LOCATION } from '@/content/links';
@@ -29,6 +30,7 @@ export default function Resume() {
     <main className="resume-doc">
       <p className="resume-back">
         <Link href="/">← back to GURI//OS</Link>
+        <span className="resume-print-hint"> · press Ctrl/⌘ + P to save as PDF</span>
       </p>
 
       <header>
@@ -65,13 +67,14 @@ export default function Resume() {
       <section>
         <h2>Experience</h2>
         {RESUME_ROLES.map((r) => (
-          <article key={r.org}>
+          <article key={`${r.org}-${r.title}`}>
             <h3>
               {r.title} · {r.org}
             </h3>
             <p className="meta">
               {r.dates} · {r.location}
             </p>
+            {r.note && <p className="role-note">{r.note}</p>}
             <ul>
               {r.bullets.map((b, i) => (
                 <li key={i}>{b}</li>
@@ -88,7 +91,15 @@ export default function Resume() {
             <h3>
               {t.name} · {t.tag.toLowerCase()}
             </h3>
-            <p>{t.copy}</p>
+            {RESUME_PROJECT_BULLETS[t.id] ? (
+              <ul>
+                {RESUME_PROJECT_BULLETS[t.id].map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{t.copy}</p>
+            )}
             <p className="tags">Built with: {t.stack.join(', ')}</p>
             <p>
               <a href={t.href} target="_blank" rel="noreferrer">
@@ -122,7 +133,7 @@ export default function Resume() {
         </p>
       </section>
 
-      <section>
+      <section className="resume-contact">
         <h2>Contact</h2>
         <ul>
           {CHANNELS.map((c) => (

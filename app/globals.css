@@ -3434,3 +3434,70 @@ h1, h2, h3, h4, p {
 .resume-doc li {
   margin-bottom: 6px;
 }
+.resume-doc .role-note {
+  color: var(--mute);
+  font-size: 13px;
+  font-style: italic;
+  margin: -4px 0 8px;
+}
+.resume-doc .resume-print-hint {
+  color: var(--mute);
+}
+.resume-doc article > ul + p {
+  margin-top: 8px;
+}
+
+/* Print / Save as PDF: a clean, light, one-column CV. */
+@media print {
+  @page {
+    margin: 14mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .resume-doc {
+    max-width: none;
+    padding: 0;
+    color: #222;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .resume-doc .resume-back,
+  .resume-doc .resume-contact {
+    display: none;
+  }
+  .resume-doc h1,
+  .resume-doc h2,
+  .resume-doc h3,
+  .resume-doc strong {
+    color: #000;
+  }
+  .resume-doc .lede {
+    color: #444;
+  }
+  .resume-doc a {
+    color: #000;
+    text-decoration: none;
+  }
+  .resume-doc .meta,
+  .resume-doc .tags,
+  .resume-doc .contact-line,
+  .resume-doc .role-note {
+    color: #555;
+  }
+  .resume-doc h2 {
+    margin-top: 18px;
+    border-bottom-color: #999;
+  }
+  .resume-doc h3 {
+    margin-top: 10px;
+  }
+  .resume-doc article {
+    break-inside: avoid;
+  }
+}
