@@ -8,9 +8,11 @@ interface ProfileProps {
   revealed: boolean;
   /** jump to another module */
   onGo: (i: number) => void;
+  /** switch to the single scrolling page */
+  onScrollView: () => void;
 }
 
-export default function Profile({ revealed, onGo }: ProfileProps) {
+export default function Profile({ revealed, onGo, onScrollView }: ProfileProps) {
   return (
     <div className="profile">
       <div className="eyebrow">{PROFILE.eyebrow}</div>
@@ -52,6 +54,13 @@ export default function Profile({ revealed, onGo }: ProfileProps) {
           </button>
         ))}
       </div>
+
+      <p className="view-tip">
+        {PROFILE.viewTip.text}{' '}
+        <button type="button" onClick={onScrollView}>
+          {PROFILE.viewTip.action}
+        </button>
+      </p>
     </div>
   );
 }

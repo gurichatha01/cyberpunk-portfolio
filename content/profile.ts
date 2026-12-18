@@ -29,30 +29,37 @@ export interface Profile {
   bio: BioRun[];
   chips: Chip[];
   ctas: Cta[];
+  /** one-line pointer to the other layout */
+  viewTip: { text: string; action: string };
 }
 
 export const PROFILE: Profile = {
-  eyebrow: 'PERSONNEL FILE // 2409-GC',
+  eyebrow: 'HELLO, I’M',
   name: 'GURI',
   fullName: 'GURMEHERDEEP SINGH CHATHA',
   role: { a: 'DATA ANALYST', b: 'PRODUCT BUILDER' },
   bio: [
     {
-      t: 'Electronics engineer by training, analyst by trade, builder by choice.',
+      t: 'I find the answers hiding in data, and I build products people actually use.',
       b: true,
     },
     {
-      t: " Data Analyst at Criteo's Global Client Operations Center for AMS, working with SQL, Python and BigQuery at scale. Shipping my own consumer products on the side. I take invisible things like your listening and your chats, then turn them into something you can read.",
+      t: ' By day I’m a Data Analyst at Criteo, turning advertising data into clear decisions with SQL, Python and BigQuery. Outside work I design, build and ship my own apps end to end. Two are live, and I take on freelance builds.',
     },
   ],
   chips: [
-    { k: 'ROLE', v: 'DATA ANALYST @ CRITEO' },
-    { k: 'UNIT', v: 'GCOC · AMS' },
-    { k: 'BASE', v: 'GURUGRAM, IN' },
-    { k: 'STATUS', v: 'SHIPPING INNOVATIONS' },
+    { k: 'NOW', v: 'DATA ANALYST @ CRITEO' },
+    { k: 'BASED IN', v: 'GURUGRAM, INDIA' },
+    { k: 'IN DATA SINCE', v: '2023' },
+    { k: 'OPEN TO', v: 'FREELANCE BUILDS' },
   ],
   ctas: [
-    { label: '▸ LOAD A TAPE', to: 1, primary: true },
-    { label: '▸ TRACE THE SIGNAL', to: 2 },
+    { label: '▸ SEE MY PROJECTS', to: 1, primary: true },
+    { label: '▸ MY EXPERIENCE', to: 2 },
+    { label: '▸ GET IN TOUCH', to: 4 },
   ],
+  viewTip: {
+    text: 'PREFER ONE LONG PAGE?',
+    action: 'TRY SCROLL VIEW ▸',
+  },
 };

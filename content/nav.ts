@@ -14,9 +14,12 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { id: 'profile',  no: '01', label: 'PROFILE',  short: 'PROFILE' },
-  { id: 'builds',   no: '02', label: 'BUILDS',   short: 'BUILDS' },
-  { id: 'journey',  no: '03', label: 'JOURNEY',  short: 'JOURNEY' },
-  { id: 'stack',    no: '04', label: 'STACK',    short: 'STACK' },
-  { id: 'transmit', no: '05', label: 'TRANSMIT', short: 'TRANSMIT' },
+  { id: 'profile',  no: '01', label: 'ABOUT',      short: 'ABOUT' },
+  { id: 'builds',   no: '02', label: 'PROJECTS',   short: 'PROJECTS' },
+  { id: 'journey',  no: '03', label: 'EXPERIENCE', short: 'CAREER' },
+  { id: 'stack',    no: '04', label: 'STACK',      short: 'STACK' },
+  { id: 'transmit', no: '05', label: 'CONTACT',    short: 'CONTACT' },
 ];
+
+/** Keyboard legend in the bottom hint bar (desktop only). */
+export const HINT = 'PRESS 1–5 TO SWITCH SECTIONS · ← → TO MOVE THROUGH EXPERIENCE';

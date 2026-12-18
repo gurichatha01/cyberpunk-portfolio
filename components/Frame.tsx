@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { NAV } from '@/content/nav';
+import { NAV, HINT } from '@/content/nav';
+import { ViewToggle } from '@/components/ui/ViewToggle';
 import { useIsTouch } from '@/hooks/useIsTouch';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
@@ -125,11 +126,7 @@ export default function Frame({ active, onSelect, onExit, fill, children }: Fram
             <span className="opt">
               <Clock />
             </span>
-            <button className="console-exit" type="button" onClick={onExit}>
-              <span className="exit-long">EXIT TO BOOT</span>
-              <span className="exit-short">BOOT</span>
-              {' ↗'}
-            </button>
+            <ViewToggle current="tabs" onSwitch={onExit} />
             <a className="resume disp" href="/resume">
               ▸ RÉSUMÉ
             </a>
@@ -140,7 +137,7 @@ export default function Frame({ active, onSelect, onExit, fill, children }: Fram
         <nav
           className="nav-desktop"
           role="tablist"
-          aria-label="Modules"
+          aria-label="Sections"
           onKeyDown={onTabKey}
         >
           {NAV.map((item, i) => (
@@ -181,12 +178,12 @@ export default function Frame({ active, onSelect, onExit, fill, children }: Fram
         {/* hint bar — keyboard legend only (résumé lives in the topbar).
             Hidden on mobile, where it would otherwise be an empty strip. */}
         <div className="hint">
-          <span className="keys">[ 1-5 ] SWITCH MODULE · [ ← → ] SCRUB JOURNEY</span>
+          <span className="keys">{HINT}</span>
         </div>
       </div>
 
       {/* mobile bottom bar — thumb reach, safe-area aware (§5) */}
-      <nav className="nav-mobile" role="tablist" aria-label="Modules">
+      <nav className="nav-mobile" role="tablist" aria-label="Sections">
         {NAV.map((item, i) => (
           <button
             key={item.id}

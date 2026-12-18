@@ -47,14 +47,14 @@ export interface Era {
 /** Module header. Kept short — "SIGNAL LOG" already labels the scope itself,
     and a longer line wraps to two rows on a phone. */
 export const JOURNEY_HEADER = {
-  title: 'JOURNEY',
-  sub: 'HARDWARE → DATA → PRODUCT',
+  title: 'EXPERIENCE',
+  sub: 'ENGINEERING → DATA → PRODUCT · PICK A ROLE TO READ MORE',
 };
 
 /** Footnote under the trace — the one-line reading of the whole signal. */
 export const JOURNEY_FOOTNOTE = {
-  desktop: 'ONE THING AT A TIME IN 2019 · FOUR AT ONCE NOW',
-  mobile: 'SCROLL TO ADVANCE · THE SIGNAL FILLS AS YOU GO',
+  desktop: 'CLICK A ROLE OR THE LINE ABOVE · ← → ALSO WORK',
+  mobile: 'SCROLL TO MOVE THROUGH EACH ROLE',
 };
 
 export const ERAS: Era[] = [
@@ -151,7 +151,7 @@ export const ERAS: Era[] = [
       { t: ' and ' },
       { t: 'Lores', b: true },
       {
-        t: ' end to end, covering idea, UX, database, auth, catalogue, payments and deployment. The hard part was never the code; it was deciding what belongs in v1. Same instinct as the 2020 scanner, six years of tooling later.',
+        t: ' end to end, covering idea, UX, database, auth, catalogue, payments and deployment. Now taking on freelance builds too. The hard part was never the code; it was deciding what belongs in v1.',
       },
     ],
     augs: ['Next.js', 'TypeScript', 'Supabase', 'Razorpay', 'Gemini', 'FREELANCE'],

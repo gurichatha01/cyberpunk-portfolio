@@ -7,6 +7,7 @@ import { PROFILE } from '@/content/profile';
 import { TAPES } from '@/content/projects';
 import { BANKS, CREDENTIALS, ERA } from '@/content/stack';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { ViewToggle } from '@/components/ui/ViewToggle';
 import styles from './SignalRun.module.css';
 
 interface SignalRunProps {
@@ -14,11 +15,11 @@ interface SignalRunProps {
 }
 
 const SCENES = [
-  { id: 'signal-profile', no: '00', label: 'IDENTITY', colour: '#00e5ff' },
-  { id: 'signal-builds', no: '01', label: 'BUILDS', colour: '#ff2e6e' },
-  { id: 'signal-journey', no: '02', label: 'JOURNEY', colour: '#fcee0a' },
+  { id: 'signal-profile', no: '00', label: 'ABOUT', colour: '#00e5ff' },
+  { id: 'signal-builds', no: '01', label: 'PROJECTS', colour: '#ff2e6e' },
+  { id: 'signal-journey', no: '02', label: 'EXPERIENCE', colour: '#fcee0a' },
   { id: 'signal-stack', no: '03', label: 'STACK', colour: '#22f5a8' },
-  { id: 'signal-transmit', no: '04', label: 'TRANSMIT', colour: '#00e5ff' },
+  { id: 'signal-transmit', no: '04', label: 'CONTACT', colour: '#00e5ff' },
 ] as const;
 
 type RunStyle = CSSProperties & Record<`--${string}`, string | number>;
@@ -293,11 +294,7 @@ export default function SignalRun({ onExit }: SignalRunProps) {
           <span className={styles.mobileOnline}>
             <i /> ONLINE
           </span>
-          <button className={styles.modeSwitch} type="button" onClick={switchMode}>
-            <span className={styles.switchLong}>EXIT TO BOOT</span>
-            <span className={styles.switchShort}>BOOT</span>
-            {' ↗'}
-          </button>
+          <ViewToggle current="scroll" onSwitch={switchMode} />
           <a className={styles.runResume} href="/resume">
             ▸ RÉSUMÉ
           </a>
@@ -570,8 +567,8 @@ export default function SignalRun({ onExit }: SignalRunProps) {
 
         <footer className={styles.runFooter}>
           <span>GURI//OS · SIGNAL RUN 2.0</span>
-          <button type="button" onClick={() => jumpTo('signal-profile')}>RETURN TO SOURCE ↑</button>
-          <button type="button" onClick={switchMode}>SWITCH EXPERIENCE ↗</button>
+          <button type="button" onClick={() => jumpTo('signal-profile')}>BACK TO TOP ↑</button>
+          <button type="button" onClick={switchMode}>BACK TO TAB VIEW ↑</button>
         </footer>
       </section>
     </main>

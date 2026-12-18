@@ -1,54 +1,40 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { BOOT_DURATION, BOOT_LINES, BOOT_MODES, BOOT_TITLE } from '@/content/boot';
+import { useEffect, useRef } from 'react';
+import { BOOT_DURATION, BOOT_LINES, BOOT_SKIP, BOOT_TITLE } from '@/content/boot';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-export type ExperienceMode = 'console' | 'signal';
-
 interface BootProps {
-  onSelect: (mode: ExperienceMode) => void;
+  /** called once the intro has played (or been skipped) */
+  onDone: () => void;
 }
 
-/* The boot sequence now resolves into an explicit experience selector. It
-   still plays on every load, but never chooses a mode on the user's behalf. */
-export default function Boot({ onSelect }: BootProps) {
+/* A short, skippable intro. It plays once and then hands straight over to the
+   site: visitors never have to make a choice before they see any content. */
+export default function Boot({ onDone }: BootProps) {
   const reduced = useReducedMotion();
-  const [ready, setReady] = useState(false);
-
-  const select = useCallback(
-    (mode: ExperienceMode) => {
-      window.scrollTo({ top: 0 });
-      onSelect(mode);
-    },
-    [onSelect]
-  );
+  const done = useRef(false);
 
   useEffect(() => {
+    const finish = () => {
+      if (done.current) return;
+      done.current = true;
+      onDone();
+    };
     if (reduced) {
-      setReady(true);
+      finish();
       return;
     }
-    const t = window.setTimeout(() => setReady(true), BOOT_DURATION);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === '1') select('console');
-      else if (event.key === '2') select('signal');
-      else setReady(true);
-    };
-    window.addEventListener('keydown', onKey);
+    const t = window.setTimeout(finish, BOOT_DURATION);
+    window.addEventListener('keydown', finish);
     return () => {
       window.clearTimeout(t);
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', finish);
     };
-  }, [reduced, select]);
+  }, [reduced, onDone]);
 
   return (
-    <div
-      className={`boot${ready ? ' ready' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Choose portfolio experience"
-    >
+    <div className="boot" role="dialog" aria-modal="true" aria-label="Loading portfolio">
       <div className="boot-grid" aria-hidden="true" />
       <div className="bootcore">
         <div className="bootlog" aria-live="polite">
@@ -61,38 +47,17 @@ export default function Boot({ onSelect }: BootProps) {
             </div>
           ))}
         </div>
-
-        {!ready ? (
-          <button className="bootskip" type="button" onClick={() => setReady(true)}>
-            tap / any key to reveal modes ▸
-          </button>
-        ) : (
-          <div className="bootmenu">
-            <div className="bootprompt">
-              <span>BOOT TARGET REQUIRED</span>
-              <b>SELECT AN EXPERIENCE</b>
-            </div>
-
-            <div className="bootmodes">
-              {BOOT_MODES.map((mode) => (
-                <button
-                  className={`bootmode ${mode.accent}`}
-                  type="button"
-                  key={mode.id}
-                  onClick={() => select(mode.id)}
-                >
-                  <span className="bootmode-no">{mode.no}</span>
-                  <span className="bootmode-ver">{mode.version}</span>
-                  <strong className="disp">{mode.title}</strong>
-                  <span className="bootmode-copy">{mode.description}</span>
-                  <span className="bootmode-command">▸ {mode.command}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="bootkeys">[ 1 ] CONSOLE · [ 2 ] SIGNAL RUN</div>
-          </div>
-        )}
+        <button
+          className="bootskip"
+          type="button"
+          onClick={() => {
+            if (done.current) return;
+            done.current = true;
+            onDone();
+          }}
+        >
+          {BOOT_SKIP}
+        </button>
       </div>
     </div>
   );

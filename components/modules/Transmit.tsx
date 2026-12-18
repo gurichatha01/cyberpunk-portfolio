@@ -57,7 +57,7 @@ export default function Transmit() {
         {TRANSMIT_HEADER.sub} ·{' '}
         <span className="live">
           <i />
-          LISTENING
+          {TRANSMIT_HEADER.live}
         </span>
       </div>
 
@@ -121,7 +121,7 @@ export default function Transmit() {
           <b>{SIGNOFF.status}</b>
         </div>
         <div className="l end">
-          // END OF TRANSMISSION<span className="cur" />
+          // THANKS FOR STOPPING BY<span className="cur" />
         </div>
       </div>
     </div>

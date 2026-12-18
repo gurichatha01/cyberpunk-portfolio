@@ -1,5 +1,5 @@
 /* Contact channels (§9). Real links only. Email and phone are the operator's
-   own, from the résumé; GitHub stays a clearly-marked placeholder until given.
+   own, from the résumé; GitHub is live too.
    Used by both the TRANSMIT module and the /resume contact section. */
 
 export interface Channel {
@@ -24,7 +24,7 @@ export const CHANNELS: Channel[] = [
     label: 'EMAIL',
     value: 'chathags@outlook.com',
     href: 'mailto:chathags@outlook.com',
-    status: 'PRIMARY · OPEN',
+    status: 'BEST WAY TO REACH ME',
     accent: 'var(--yellow)',
     icon: 'mail',
   },
@@ -33,7 +33,7 @@ export const CHANNELS: Channel[] = [
     label: 'PHONE',
     value: '+91 98888 16669',
     href: 'tel:+919888816669',
-    status: 'VOICE · OPEN',
+    status: 'CALL ME',
     accent: 'var(--green)',
     icon: 'phone',
   },
@@ -42,7 +42,7 @@ export const CHANNELS: Channel[] = [
     label: 'LINKEDIN',
     value: '/in/gurmeherdeepchatha2001',
     href: 'https://www.linkedin.com/in/gurmeherdeepchatha2001/',
-    status: 'CHANNEL OPEN',
+    status: 'CONNECT',
     accent: 'var(--cyan)',
     icon: 'link',
   },
@@ -51,7 +51,7 @@ export const CHANNELS: Channel[] = [
     label: 'GITHUB',
     value: 'github.com/gurichatha01',
     href: 'https://github.com/gurichatha01',
-    status: 'CHANNEL OPEN',
+    status: 'SEE MY CODE',
     accent: 'var(--mute)',
     icon: 'git',
   },
@@ -60,7 +60,7 @@ export const CHANNELS: Channel[] = [
     label: 'AUXD',
     value: 'theauxd.vercel.app',
     href: 'https://theauxd.vercel.app',
-    status: '● LIVE PRODUCT',
+    status: '● LIVE · TRY IT',
     accent: 'var(--magenta)',
     icon: 'disc',
   },
@@ -69,7 +69,7 @@ export const CHANNELS: Channel[] = [
     label: 'LORES',
     value: 'lores.in',
     href: 'https://lores.in',
-    status: '● LIVE PRODUCT',
+    status: '● LIVE · TRY IT',
     accent: 'var(--green)',
     icon: 'sig',
   },
@@ -77,10 +77,14 @@ export const CHANNELS: Channel[] = [
 
 export const LOCATION = 'Gurugram, India';
 
-export const TRANSMIT_HEADER = { title: 'TRANSMIT', sub: 'OPEN CHANNELS' };
+export const TRANSMIT_HEADER = {
+  title: 'CONTACT',
+  sub: 'GET IN TOUCH',
+  live: 'OPEN TO FREELANCE WORK',
+};
 
 export const SIGNOFF = {
   prompt: 'guri@console',
   whoami: 'gurmeherdeep singh chatha, analyst who ships',
-  status: 'open to good problems, better teams, and anything worth building',
+  status: 'open to freelance builds, good problems and better teams',
 };

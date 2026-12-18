@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Boot, { ExperienceMode } from '@/components/Boot';
+import Boot from '@/components/Boot';
 import Frame from '@/components/Frame';
 import Builds from '@/components/modules/Builds';
 import Journey from '@/components/modules/Journey';
@@ -15,7 +15,17 @@ import { ERAS } from '@/content/journey';
 
 export default function Page() {
   const [active, setActive] = useState(0);
-  const [experience, setExperience] = useState<ExperienceMode | null>(null);
+  /* The intro plays once per browser session, then the site opens straight
+     into the tabbed view. Signal Run is one click away in the top bar. */
+  const [booted, setBooted] = useState(false);
+  const [experience, setExperience] = useState<'console' | 'signal'>('console');
+  useEffect(() => {
+    if (window.sessionStorage.getItem('guri-booted')) setBooted(true);
+  }, []);
+  const finishBoot = useCallback(() => {
+    window.sessionStorage.setItem('guri-booted', '1');
+    setBooted(true);
+  }, []);
   // era lives here so the selection persists across module switches
   const [era, setEra] = useState(ERAS.length - 1);
   const compact = useMediaQuery('(max-width: 860px)');
@@ -39,33 +49,33 @@ export default function Page() {
     return () => window.removeEventListener('keydown', onKey);
   }, [experience, select]);
 
-  const chooseExperience = useCallback((mode: ExperienceMode) => {
+  const toScroll = useCallback(() => {
     window.scrollTo({ top: 0 });
-    setExperience(mode);
+    setExperience('signal');
   }, []);
 
-  const exitExperience = useCallback(() => {
+  const toTabs = useCallback(() => {
     window.scrollTo({ top: 0 });
-    setExperience(null);
+    setExperience('console');
   }, []);
 
-  if (!experience) {
-    return <Boot onSelect={chooseExperience} />;
+  if (!booted) {
+    return <Boot onDone={finishBoot} />;
   }
 
   if (experience === 'signal') {
-    return <SignalRun onExit={exitExperience} />;
+    return <SignalRun onExit={toTabs} />;
   }
 
   return (
     <Frame
       active={active}
       onSelect={select}
-      onExit={exitExperience}
+      onExit={toScroll}
       fill={active === 2 || active === 4 || (active === 3 && compact)}
     >
       {active === 0 ? (
-        <Profile revealed onGo={select} />
+        <Profile revealed onGo={select} onScrollView={toScroll} />
       ) : active === 1 ? (
         <Builds />
       ) : active === 2 ? (

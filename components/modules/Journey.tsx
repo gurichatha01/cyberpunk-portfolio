@@ -141,10 +141,9 @@ export default function Journey({ era, setEra }: JourneyProps) {
       {mobile ? (
         <div className="scope scope-v" style={acStyle}>
           <div className="shead">
-            <span>SIGNAL LOG</span>
+            <span>CAREER TIMELINE</span>
             <span>
-              DENSITY <b>{Math.round(E.sig.amp * 100)}%</b> · HARM{' '}
-              <b>{Math.round(E.sig.harm)}</b>
+              <b>{E.org}</b> · {E.when}
             </span>
           </div>
           <div className="mwrap">
@@ -174,10 +173,9 @@ export default function Journey({ era, setEra }: JourneyProps) {
         <>
           <div className="scope" style={acStyle}>
             <div className="shead">
-              <span>SIGNAL LOG · 2019 → NOW</span>
+              <span>CAREER TIMELINE · 2019 → NOW</span>
               <span>
-                DENSITY <b>{Math.round(E.sig.amp * 100)}%</b> · HARMONICS{' '}
-                <b>{Math.round(E.sig.harm)}</b>
+                NOW VIEWING <b>{E.org}</b> · {E.when}
               </span>
             </div>
             <SignalTrace

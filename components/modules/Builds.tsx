@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Cassette } from '@/components/ui/Cassette';
-import { TAPES, type Tape } from '@/content/projects';
+import { BUILDS_COPY as C, TAPES, type Tape } from '@/content/projects';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import type { CSSProperties } from 'react';
 
@@ -19,7 +19,8 @@ export default function Builds() {
   const isMobile = useMediaQuery('(max-width: 860px)');
 
   // ---- mobile: which card is expanded ----
-  const [openId, setOpenId] = useState<string | null>(null);
+  // the first project starts open so there's something to read straight away
+  const [openId, setOpenId] = useState<string | null>(TAPES[0]?.id ?? null);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   // ---- desktop: the deck's insert/eject machine ----
@@ -113,6 +114,13 @@ export default function Builds() {
     );
   }, []);
 
+  /* Desktop: load the first project into the deck on arrival, so the section
+     never opens on an empty screen. The load animation still plays. */
+  useEffect(() => {
+    if (isMobile || loadedRef.current || phaseRef.current !== 'idle' || !TAPES[0]) return;
+    insert(TAPES[0]);
+  }, [isMobile, insert]);
+
   // Pick from the shelf (desktop). Guards double-taps; auto-ejects first.
   const pick = useCallback(
     (tape: Tape) => {
@@ -148,8 +156,8 @@ export default function Builds() {
   if (isMobile) {
     return (
       <div className="bd">
-        <div className="sec-h disp">BUILDS</div>
-        <div className="sec-sub">TAP A TAPE TO PLAY IT</div>
+        <h2 className="sec-h disp">{C.title}</h2>
+        <div className="sec-sub">{C.subMobile}</div>
 
         <div className="tapes">
           {TAPES.map((tape) => {
@@ -190,14 +198,14 @@ export default function Builds() {
                   <span className="strip">
                     <span className="stat">
                       <i className="led" />
-                      {open ? 'PLAYING' : 'STOP'}
+                      {open ? C.open : C.closed}
                     </span>
                     <span className="vu" aria-hidden="true">
                       {Array.from({ length: 10 }).map((_, i) => (
                         <i key={i} />
                       ))}
                     </span>
-                    <span className="hintx">{open ? '▾' : 'TAP ▸'}</span>
+                    <span className="hintx">{open ? C.hide : C.tap}</span>
                   </span>
                 </button>
 
@@ -236,7 +244,7 @@ export default function Builds() {
                             setStatus('Stopped');
                           }}
                         >
-                          ◂ EJECT
+                          {C.close}
                         </button>
                       </div>
                     </div>
@@ -262,8 +270,8 @@ export default function Builds() {
 
   return (
     <div className="bd">
-      <div className="sec-h disp">BUILDS</div>
-      <div className="sec-sub">INSERT A CASSETTE TO READ THE FILE</div>
+      <h2 className="sec-h disp">{C.title}</h2>
+      <div className="sec-sub">{C.sub}</div>
 
       <div className="deckwrap" style={{ ['--ac']: ac } as CSSProperties}>
         <div
@@ -272,9 +280,9 @@ export default function Builds() {
           style={sideHeight ? { height: `${sideHeight}px` } : undefined}
         >
           <div className="dhead">
-            <span>TAPE DECK · TD-77</span>
+            <span>{C.deck}</span>
             <span className="pwr">
-              {phase === 'seated' ? 'PLAY' : 'STOP'}
+              {phase === 'seated' ? C.playing : phase === 'loading' ? C.loadingShort : C.empty}
               <i className={`led${phase === 'seated' ? ' on' : ''}`} />
             </span>
           </div>
@@ -284,7 +292,7 @@ export default function Builds() {
             {loaded ? (
               <Cassette tape={loaded} mode="slot" slotState={slotState} />
             ) : (
-              <span className="slotempty">// NO TAPE //</span>
+              <span className="slotempty">{C.slotEmpty}</span>
             )}
           </div>
 
@@ -296,13 +304,7 @@ export default function Builds() {
               disabled={!loaded || phase !== 'seated'}
               onClick={eject}
             >
-              ◂ EJECT
-            </button>
-            <button type="button" className="tbtn" disabled>
-              ▸ PLAY
-            </button>
-            <button type="button" className="tbtn" disabled>
-              ▪ STOP
+              {C.eject}
             </button>
           </div>
 
@@ -322,10 +324,10 @@ export default function Builds() {
             {!loaded || phase === 'loading' ? (
               <div className="ro-idle">
                 <div className="big disp">
-                  {phase === 'loading' ? 'READING TAPE . . .' : 'AWAITING TAPE'}
+                  {phase === 'loading' ? C.loading : C.idle}
                 </div>
                 <div className="ro-idle-sub">
-                  {phase === 'loading' ? 'DECRYPTING SIDE' : 'PICK A CASSETTE FROM THE SHELF'}
+                  {phase === 'loading' ? C.loadingSub : C.idleSub}
                 </div>
               </div>
             ) : (
@@ -362,8 +364,8 @@ export default function Builds() {
           style={sideHeight ? { height: `${sideHeight}px` } : undefined}
         >
           <div className="cap">
-            <span>TAPE RACK · 02 SLOTS</span>
-            <b>{loaded ? '01 READY' : '02 READY'}</b>
+            <span>{C.rack}</span>
+            <b>{C.rackHint}</b>
           </div>
           <div className="shelfrow">
             {TAPES.map((t) => {
@@ -371,17 +373,24 @@ export default function Builds() {
               return (
                 <div className={`rack-slot${inDeck ? ' in-deck' : ''}`} key={t.id}>
                   {inDeck ? (
-                    <div className="rack-empty" aria-label={`${t.name} is in the tape deck`}>
-                      <span>{t.name} · IN DECK</span>
-                      <i>RETURNING ON EJECT</i>
+                    <div className="rack-empty" aria-label={`${t.name} is showing in the deck`}>
+                      <span>
+                        {t.name} · {C.inDeck}
+                      </span>
+                      <i>{C.inDeckSub}</i>
                     </div>
                   ) : (
-                    <Cassette
-                      tape={t}
-                      mode="button"
-                      disabled={busy}
-                      onClick={() => pick(t)}
-                    />
+                    <>
+                      <Cassette
+                        tape={t}
+                        mode="button"
+                        disabled={busy}
+                        onClick={() => pick(t)}
+                      />
+                      <span className="rack-cap" aria-hidden="true">
+                        {t.tag} · <b>{C.load}</b>
+                      </span>
+                    </>
                   )}
                 </div>
               );
